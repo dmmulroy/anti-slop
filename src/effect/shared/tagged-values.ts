@@ -65,8 +65,10 @@ export const isReasonTagMember = (node: ESTree.MemberExpression): boolean =>
 			isStringLiteral(node.object.property) &&
 			node.object.property.value === "reason"));
 
+// Reads only the key, so it also accepts method properties, which
+// @oxlint/plugins 1.96 types separately from ObjectProperty.
 export const propertyName = (
-	property: ESTree.ObjectProperty,
+	property: Pick<ESTree.ObjectProperty, "computed" | "key">,
 ): string | undefined => {
 	if (!property.computed && property.key.type === "Identifier") {
 		return property.key.name;
